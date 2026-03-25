@@ -1,0 +1,131 @@
+.skills {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skills__rows {
+  margin-top: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.skills__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.skills__row:first-child {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.skills__row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(79, 142, 247, 0.03);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.skills__row--active::before {
+  opacity: 1;
+}
+
+.skills__row-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.skills__row-number {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+  min-width: 30px;
+}
+
+.skills__row--active .skills__row-number {
+  color: var(--accent-blue);
+}
+
+.skills__row-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.skills__row--active .skills__row-name {
+  color: #fff;
+}
+
+/* Tech tags */
+.skills__row-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 500px;
+  overflow: hidden;
+}
+
+.skills__tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+  background: rgba(0, 212, 255, 0.06);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  padding: 5px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transform: translateX(20px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.skills__row--active .skills__tag {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Stagger slide-in */
+.skills__row--active .skills__tag:nth-child(1) { transition-delay: 0s; }
+.skills__row--active .skills__tag:nth-child(2) { transition-delay: 0.04s; }
+.skills__row--active .skills__tag:nth-child(3) { transition-delay: 0.08s; }
+.skills__row--active .skills__tag:nth-child(4) { transition-delay: 0.12s; }
+.skills__row--active .skills__tag:nth-child(5) { transition-delay: 0.16s; }
+.skills__row--active .skills__tag:nth-child(6) { transition-delay: 0.20s; }
+.skills__row--active .skills__tag:nth-child(7) { transition-delay: 0.24s; }
+
+/* Responsive — stacked cards on mobile */
+@media (max-width: 768px) {
+  .skills__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 16px;
+  }
+
+  .skills__row-tags {
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+
+  .skills__tag {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .skills__row-left {
+    gap: 16px;
+  }
+}
