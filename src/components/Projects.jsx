@@ -12,7 +12,7 @@ const projects = [
     systemTag: '[ Django · PostgreSQL · Docker · SaaS ]',
     description:
       'Full production SaaS for system design collaboration. Django REST backend, multi-tenant workspaces, AI-powered evaluation engine, Razorpay billing, async Celery workers, OAuth flows. Built the entire backend from scratch, alone.',
-    stack: ['Python', 'Django', 'DRF', 'PostgreSQL', 'Celery', 'Docker', 'AWS SQS', 'Razorpay'],
+    stack: ['Python', 'Django', 'DRF', 'PostgreSQL', 'Cloudfront', 'Docker', 'AWS SQS', 'Razorpay'],
     link: 'https://github.com/sarth-shah20/structra-backend',
   },
   {
@@ -62,7 +62,7 @@ export default function Projects() {
   return (
     <section className="section projects" id="work" ref={sectionRef}>
       <div className="section-number">03</div>
-      <span className="section-label projects__label">// work</span>
+      <span className="section-label projects__label">// projects</span>
 
       <div className="projects__list">
         {projects.map((project) => (

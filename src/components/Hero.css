@@ -15,7 +15,6 @@
   width: 100%;
   height: 100%;
   z-index: 1;
-  transition: transform 0.3s ease-out;
 }
 
 .hero__overlay {
@@ -30,7 +29,7 @@
   position: relative;
   z-index: 3;
   text-align: center;
-  max-width: 900px;
+  max-width: 1000px;
   padding: 0 24px;
 }
 
@@ -43,7 +42,7 @@
   font-size: 0.75rem;
   color: var(--text-muted);
   letter-spacing: 0.2em;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   padding: 8px 20px;
   border: 1px solid var(--border-subtle);
   border-radius: 100px;
@@ -64,6 +63,35 @@
   50% { opacity: 0.5; box-shadow: 0 0 4px rgba(34, 197, 94, 0.2); }
 }
 
+/* Name layout */
+.hero__name-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.95 rem;
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 6vw, 150px);
+  font-weight: 750;
+  line-height: 0.9;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  will-change: clip-path;
+}
+
+.hero__name-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 16px 0 24px;
+  transform-origin: left;
+}
+
 /* Headlines */
 .hero__content h1 {
   display: flex;
@@ -74,15 +102,15 @@
 
 .hero__headline-1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, 3.8rem);
-  font-weight: 800;
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 700;
   line-height: 1.1;
   color: var(--text-primary);
 }
 
 .hero__headline-2 {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
   font-weight: 600;
   line-height: 1.2;
   color: var(--accent-blue);
@@ -114,6 +142,9 @@
   border-radius: 6px;
   transition: all 0.3s ease;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .hero__btn--primary {
@@ -178,6 +209,10 @@
     padding: 0 20px;
   }
 
+  .hero__name {
+    font-size: clamp(48px, 14vw, 90px);
+  }
+
   .hero__cta {
     flex-direction: column;
     align-items: center;
@@ -187,6 +222,7 @@
     width: 100%;
     max-width: 240px;
     text-align: center;
+    justify-content: center;
   }
 
   .hero__scroll-indicator {

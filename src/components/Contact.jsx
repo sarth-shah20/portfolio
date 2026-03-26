@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FaLinkedin } from 'react-icons/fa';
 import './Contact.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -52,7 +53,7 @@ export default function Contact() {
             rel="noopener noreferrer"
             className="contact__link"
           >
-            LinkedIn ↗
+            <FaLinkedin size={14} /> LinkedIn ↗
           </a>
         </div>
       </div>

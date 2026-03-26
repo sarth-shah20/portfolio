@@ -1,32 +1,85 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  SiPython, SiGo, SiDjango, SiReact, SiTailwindcss, SiPostgresql,
+  SiGithubactions, SiDocker, SiKubernetes, SiArgo,
+  SiLinux, SiGnubash, SiGit, SiTerraform,
+} from 'react-icons/si';
+import { VscAzure, VscAzureDevops } from 'react-icons/vsc';
+import { FaAws } from 'react-icons/fa';
 import './Skills.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const iconMap = {
+  'Python': SiPython,
+  'Go': SiGo,
+  'Django': SiDjango,
+  'REST API': SiDjango,
+  'React': SiReact,
+  'TailwindCSS': SiTailwindcss,
+  'PostgreSQL': SiPostgresql,
+  'Azure DevOps': VscAzureDevops,
+  'ArgoCD': SiArgo,
+  'GitHub Actions': SiGithubactions,
+  'Docker': SiDocker,
+  'Kubernetes': SiKubernetes,
+  'Terraform': SiTerraform,
+  'Azure': VscAzure,
+  'AWS': FaAws,
+  'AKS': VscAzure,
+  'EC2': FaAws,
+  'IAM': FaAws,
+  'SQS': FaAws,
+  'Cloudfront': FaAws,
+  'S3': FaAws,
+  'ECS': FaAws,
+  'RDS': FaAws,
+  'Boto3': FaAws,
+  'Linux': SiLinux,
+  'Bash': SiGnubash,
+  'Git': SiGit,
+  'Shell Scripting': SiGnubash,
+};
 
 const skillDomains = [
   {
     number: '01',
     name: 'Backend Development',
-    tags: ['Python', 'Go', 'Django', 'FastAPI', 'DRF', 'PostgreSQL'],
+    tags: ['Python', 'Go', 'Django', 'REST API', 'React', 'TailwindCSS', 'PostgreSQL'],
   },
   {
     number: '02',
     name: 'CI/CD & GitOps',
-    tags: ['Azure DevOps', 'ArgoCD', 'GitHub Actions', 'Docker', 'Kubernetes', 'Helm', 'Terraform'],
+    tags: ['Azure DevOps', 'ArgoCD', 'GitHub Actions', 'Docker', 'Kubernetes'],
   },
   {
     number: '03',
     name: 'Cloud Infrastructure',
-    tags: ['Azure', 'AWS', 'AKS', 'EC2', 'Boto3', 'SQS', 'Terraform'],
+    tags: ['Azure', 'AWS', 'AKS', 'EC2', 'IAM', 'SQS', 'Cloudfront', 'S3', 'ECS', 'RDS'],
   },
   {
     number: '04',
     name: 'Systems & Tooling',
-    tags: ['Linux', 'Bash', 'Docker', 'Git', 'Shell Scripting'],
+    tags: ['Linux', 'Docker', 'Git', 'Shell Scripting'],
+  },
+  {
+    number: '05',
+    name: 'Automation',
+    tags: ['Terraform', 'Boto3', 'Bash'],
   },
 ];
+
+function TagIcon({ name }) {
+  const Icon = iconMap[name];
+  if (!Icon) return null;
+  try {
+    return <Icon size={12} />;
+  } catch {
+    return null;
+  }
+}
 
 export default function Skills() {
   const sectionRef = useRef(null);
@@ -63,7 +116,7 @@ export default function Skills() {
   return (
     <section className="section skills" id="capabilities" ref={sectionRef}>
       <div className="section-number">02</div>
-      <span className="section-label skills__label">// capabilities</span>
+      <span className="section-label skills__label">// tech stack</span>
 
       <div className="skills__rows">
         {skillDomains.map((domain, i) => (
@@ -80,7 +133,10 @@ export default function Skills() {
 
             <div className="skills__row-tags">
               {domain.tags.map((tag) => (
-                <span key={tag} className="skills__tag">{tag}</span>
+                <span key={tag} className="skills__tag">
+                  <TagIcon name={tag} />
+                  {tag}
+                </span>
               ))}
             </div>
           </div>

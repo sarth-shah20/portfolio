@@ -63,6 +63,9 @@
   text-underline-offset: 4px;
   text-decoration-color: rgba(79, 142, 247, 0.3);
   transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .contact__link:hover {

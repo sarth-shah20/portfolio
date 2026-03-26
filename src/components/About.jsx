@@ -47,7 +47,7 @@ export default function About() {
               exactly where I want to be.
             </p>
             <p>
-              Outside of code, I watch too many movies and think about system design at
+              Outside of code, I watch too many movies and think about DevOps at
               2am. Sometimes both at once.
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function About() {
               </div>
               <div className="about__terminal-line">
                 <span className="about__terminal-key">&gt; LOCATION</span>
-                <span className="about__terminal-val">Vellore, IN</span>
+                <span className="about__terminal-val">Pune, IN</span>
               </div>
               <div className="about__terminal-line">
                 <span className="about__terminal-key">&gt; INSTITUTE</span>
@@ -76,7 +76,7 @@ export default function About() {
               </div>
               <div className="about__terminal-line">
                 <span className="about__terminal-key">&gt; STACK</span>
-                <span className="about__terminal-val">Python · Go · Django · K8s</span>
+                <span className="about__terminal-val">Python · Go · Django</span>
               </div>
               <div className="about__terminal-line">
                 <span className="about__terminal-key">&gt; CLOUD</span>
