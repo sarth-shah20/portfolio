@@ -34,13 +34,13 @@ export default function Certifications() {
     const ctx = gsap.context(() => {
       gsap.fromTo('.certs__label',
         { opacity: 0, y: 20 },
-        { scrollTrigger: { trigger: '.certs__label', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.6 }
+        { scrollTrigger: { trigger: '.certs__label', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.6 }
       );
 
       gsap.fromTo('.cert-card',
         { opacity: 0, y: 40 },
         {
-          scrollTrigger: { trigger: '.certs__grid', start: 'top 90%' },
+          scrollTrigger: { trigger: '.certs__grid', start: 'top 90%', toggleActions: 'play none none reverse' },
           opacity: 1, y: 0, duration: 0.7, stagger: 0.1,
         }
       );

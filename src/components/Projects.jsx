@@ -42,14 +42,14 @@ export default function Projects() {
     const ctx = gsap.context(() => {
       gsap.fromTo('.projects__label',
         { opacity: 0, y: 20 },
-        { scrollTrigger: { trigger: '.projects__label', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.6 }
+        { scrollTrigger: { trigger: '.projects__label', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.6 }
       );
 
       document.querySelectorAll('.project-card').forEach((card, i) => {
         gsap.fromTo(card,
           { opacity: 0, y: 60 },
           {
-            scrollTrigger: { trigger: card, start: 'top 90%' },
+            scrollTrigger: { trigger: card, start: 'top 90%', toggleActions: 'play none none reverse' },
             opacity: 1, y: 0, duration: 0.8, delay: i * 0.1, ease: 'power2.out',
           }
         );

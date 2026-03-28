@@ -129,7 +129,7 @@ button {
 
 .section-label {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 1.3rem;
   color: var(--text-muted);
   letter-spacing: 0.1em;
   margin-bottom: 12px;
