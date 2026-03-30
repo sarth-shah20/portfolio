@@ -27,6 +27,7 @@ export default function Navbar() {
         </a>
 
         <div className={`navbar__links ${mobileOpen ? 'navbar__links--open' : ''}`}>
+          <div></div><div></div><div></div>
           <a href="#about" onClick={(e) => handleNavClick(e, 'about')}>About</a>
           <a href="#capabilities" onClick={(e) => handleNavClick(e, 'capabilities')}>Skills</a>
           <a href="#work" onClick={(e) => handleNavClick(e, 'work')}>Work</a>

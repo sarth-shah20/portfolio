@@ -8,10 +8,7 @@
   justify-content: center;
 }
 
-.contact__number {
-  left: 50%;
-  transform: translateX(-50%);
-}
+
 
 .contact__label {
   display: block;

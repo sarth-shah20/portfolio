@@ -13,15 +13,15 @@ export default function Contact() {
     const ctx = gsap.context(() => {
       gsap.fromTo('.contact__headline',
         { opacity: 0, y: 40 },
-        { scrollTrigger: { trigger: '.contact__headline', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.8 }
+        { scrollTrigger: { trigger: '.contact__headline', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.8 }
       );
       gsap.fromTo('.contact__sub',
         { opacity: 0, y: 20 },
-        { scrollTrigger: { trigger: '.contact__sub', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.6, delay: 0.2 }
+        { scrollTrigger: { trigger: '.contact__sub', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.6, delay: 0.2 }
       );
       gsap.fromTo('.contact__links',
         { opacity: 0, y: 20 },
-        { scrollTrigger: { trigger: '.contact__links', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.6, delay: 0.3 }
+        { scrollTrigger: { trigger: '.contact__links', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.6, delay: 0.3 }
       );
     }, sectionRef);
 
@@ -30,7 +30,7 @@ export default function Contact() {
 
   return (
     <section className="contact" id="contact" ref={sectionRef}>
-      <div className="section-number contact__number">04</div>
+
       <span className="section-label contact__label">// contact</span>
 
       <div className="contact__body">
@@ -39,7 +39,7 @@ export default function Contact() {
         </h2>
 
         <p className="contact__sub">
-          Open to backend & DevOps internship roles. Let's talk.
+          Open to backend & DevOps roles. Let's connect.
         </p>
 
         <div className="contact__links">

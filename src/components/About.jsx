@@ -12,15 +12,15 @@ export default function About() {
     const ctx = gsap.context(() => {
       gsap.fromTo('.about__label',
         { opacity: 0, y: 20 },
-        { scrollTrigger: { trigger: '.about__label', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.6 }
+        { scrollTrigger: { trigger: '.about__label', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.6 }
       );
       gsap.fromTo('.about__bio p',
         { opacity: 0, y: 30 },
-        { scrollTrigger: { trigger: '.about__bio', start: 'top 90%' }, opacity: 1, y: 0, duration: 0.7, stagger: 0.15 }
+        { scrollTrigger: { trigger: '.about__bio', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, y: 0, duration: 0.7, stagger: 0.15 }
       );
       gsap.fromTo('.about__terminal',
         { opacity: 0, x: 40 },
-        { scrollTrigger: { trigger: '.about__terminal', start: 'top 90%' }, opacity: 1, x: 0, duration: 0.8 }
+        { scrollTrigger: { trigger: '.about__terminal', start: 'top 90%', toggleActions: 'play none none reverse' }, opacity: 1, x: 0, duration: 0.8 }
       );
     }, sectionRef);
 

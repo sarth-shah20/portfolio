@@ -51,7 +51,7 @@ export default function Hero() {
           y: cellH * row + cellH * 0.2 + Math.random() * cellH * 0.6,
           radius: 2 + Math.random() * 1,
           phase: Math.random() * Math.PI * 2,
-          baseOpacity: 0.15 + Math.random() * 0.1,
+          baseOpacity: 0.35 + Math.random() * 0.15,
         });
       }
 
@@ -101,7 +101,7 @@ export default function Hero() {
       ctx.beginPath();
       ctx.moveTo(0, scanY);
       ctx.lineTo(canvas.width, scanY);
-      ctx.strokeStyle = 'rgba(79, 142, 247, 0.04)';
+      ctx.strokeStyle = 'rgba(79, 142, 247, 0.08)';
       ctx.lineWidth = 0.5;
       ctx.stroke();
 
@@ -120,7 +120,7 @@ export default function Hero() {
       for (const edge of edges) {
         const a = nodes[edge.from];
         const b = nodes[edge.to];
-        let edgeOpacity = 0.06;
+        let edgeOpacity = 0.14;
 
         // Brighten if near mouse
         if (!isMobile) {
@@ -130,7 +130,7 @@ export default function Hero() {
           const dym = my - midY;
           const distM = Math.sqrt(dxm * dxm + dym * dym);
           if (distM < MOUSE_RADIUS) {
-            edgeOpacity = 0.2;
+            edgeOpacity = 0.45;
           }
         }
 
@@ -145,7 +145,7 @@ export default function Hero() {
       // Draw nodes
       for (const node of nodes) {
         let opacity = node.baseOpacity + Math.sin(elapsed * 1.5 + node.phase) * 0.12;
-        opacity = Math.max(0.1, Math.min(0.35, opacity));
+        opacity = Math.max(0.25, Math.min(0.55, opacity));
 
         // Brighten if near mouse
         if (!isMobile) {
@@ -153,7 +153,7 @@ export default function Hero() {
           const dy = my - node.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < MOUSE_RADIUS) {
-            opacity = 0.7;
+            opacity = 0.9;
           }
         }
 
